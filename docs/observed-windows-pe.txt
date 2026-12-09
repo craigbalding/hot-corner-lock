@@ -1,0 +1,360 @@
+
+File: hot-corner-lock.exe
+Format: COFF-x86-64
+Arch: x86_64
+AddressSize: 64bit
+ImageFileHeader {
+  Machine: IMAGE_FILE_MACHINE_AMD64 (0x8664)
+  SectionCount: 7
+  TimeDateStamp: 1970-01-01 00:00:00 (0x0)
+  PointerToSymbolTable: 0x0
+  SymbolCount: 0
+  StringTableSize: 0
+  OptionalHeaderSize: 240
+  Characteristics [ (0x22)
+    IMAGE_FILE_EXECUTABLE_IMAGE (0x2)
+    IMAGE_FILE_LARGE_ADDRESS_AWARE (0x20)
+  ]
+}
+ImageOptionalHeader {
+  Magic: 0x20B
+  MajorLinkerVersion: 14
+  MinorLinkerVersion: 0
+  SizeOfCode: 240640
+  SizeOfInitializedData: 60416
+  SizeOfUninitializedData: 0
+  AddressOfEntryPoint: 0x1000
+  BaseOfCode: 0x1000
+  ImageBase: 0x140000000
+  SectionAlignment: 4096
+  FileAlignment: 512
+  MajorOperatingSystemVersion: 6
+  MinorOperatingSystemVersion: 0
+  MajorImageVersion: 0
+  MinorImageVersion: 0
+  MajorSubsystemVersion: 6
+  MinorSubsystemVersion: 0
+  SizeOfImage: 327680
+  SizeOfHeaders: 1024
+  CheckSum: 0x0
+  Subsystem: IMAGE_SUBSYSTEM_WINDOWS_GUI (0x2)
+  Characteristics [ (0x8160)
+    IMAGE_DLL_CHARACTERISTICS_DYNAMIC_BASE (0x40)
+    IMAGE_DLL_CHARACTERISTICS_HIGH_ENTROPY_VA (0x20)
+    IMAGE_DLL_CHARACTERISTICS_NX_COMPAT (0x100)
+    IMAGE_DLL_CHARACTERISTICS_TERMINAL_SERVER_AWARE (0x8000)
+  ]
+  SizeOfStackReserve: 1048576
+  SizeOfStackCommit: 4096
+  SizeOfHeapReserve: 1048576
+  SizeOfHeapCommit: 4096
+  NumberOfRvaAndSize: 16
+  DataDirectory {
+    ExportTableRVA: 0x0
+    ExportTableSize: 0x0
+    ImportTableRVA: 0x44810
+    ImportTableSize: 0x154
+    ResourceTableRVA: 0x4E000
+    ResourceTableSize: 0x1D8
+    ExceptionTableRVA: 0x4B000
+    ExceptionTableSize: 0x1308
+    CertificateTableRVA: 0x0
+    CertificateTableSize: 0x0
+    BaseRelocationTableRVA: 0x4F000
+    BaseRelocationTableSize: 0x2C8
+    DebugRVA: 0x0
+    DebugSize: 0x0
+    ArchitectureRVA: 0x0
+    ArchitectureSize: 0x0
+    GlobalPtrRVA: 0x0
+    GlobalPtrSize: 0x0
+    TLSTableRVA: 0x447C0
+    TLSTableSize: 0x28
+    LoadConfigTableRVA: 0x44648
+    LoadConfigTableSize: 0x138
+    BoundImportRVA: 0x0
+    BoundImportSize: 0x0
+    IATRVA: 0x44DA0
+    IATSize: 0x438
+    DelayImportDescriptorRVA: 0x0
+    DelayImportDescriptorSize: 0x0
+    CLRRuntimeHeaderRVA: 0x0
+    CLRRuntimeHeaderSize: 0x0
+    ReservedRVA: 0x0
+    ReservedSize: 0x0
+  }
+}
+DOSHeader {
+  Magic: MZ
+  UsedBytesInTheLastPage: 120
+  FileSizeInPages: 1
+  NumberOfRelocationItems: 0
+  HeaderSizeInParagraphs: 4
+  MinimumExtraParagraphs: 0
+  MaximumExtraParagraphs: 0
+  InitialRelativeSS: 0
+  InitialSP: 0
+  Checksum: 0
+  InitialIP: 0
+  InitialRelativeCS: 0
+  AddressOfRelocationTable: 64
+  OverlayNumber: 0
+  OEMid: 0
+  OEMinfo: 0
+  AddressOfNewExeHeader: 120
+}
+Import {
+  Name: KERNEL32.dll
+  ImportLookupTableRVA: 0x44968
+  ImportAddressTableRVA: 0x44DA0
+  Symbol: AddVectoredExceptionHandler (0)
+  Symbol: CloseHandle (0)
+  Symbol: CreateFileMappingA (0)
+  Symbol: CreateFileW (0)
+  Symbol: CreateMutexW (0)
+  Symbol: CreateToolhelp32Snapshot (0)
+  Symbol: DeleteCriticalSection (0)
+  Symbol: DuplicateHandle (0)
+  Symbol: EnterCriticalSection (0)
+  Symbol: FormatMessageW (0)
+  Symbol: GetCommandLineW (0)
+  Symbol: GetConsoleMode (0)
+  Symbol: GetConsoleOutputCP (0)
+  Symbol: GetCurrentDirectoryW (0)
+  Symbol: GetCurrentProcess (0)
+  Symbol: GetCurrentThread (0)
+  Symbol: GetCurrentThreadId (0)
+  Symbol: GetEnvironmentVariableW (0)
+  Symbol: GetFileInformationByHandle (0)
+  Symbol: GetFileInformationByHandleEx (0)
+  Symbol: GetFullPathNameW (0)
+  Symbol: GetLastError (0)
+  Symbol: GetModuleFileNameW (0)
+  Symbol: GetModuleHandleA (0)
+  Symbol: GetModuleHandleW (0)
+  Symbol: GetProcAddress (0)
+  Symbol: GetProcessHeap (0)
+  Symbol: GetStdHandle (0)
+  Symbol: HeapAlloc (0)
+  Symbol: HeapFree (0)
+  Symbol: HeapReAlloc (0)
+  Symbol: InitializeCriticalSection (0)
+  Symbol: LeaveCriticalSection (0)
+  Symbol: MapViewOfFile (0)
+  Symbol: Module32FirstW (0)
+  Symbol: Module32NextW (0)
+  Symbol: MultiByteToWideChar (0)
+  Symbol: QueryPerformanceCounter (0)
+  Symbol: QueryPerformanceFrequency (0)
+  Symbol: RtlCaptureContext (0)
+  Symbol: RtlLookupFunctionEntry (0)
+  Symbol: RtlRestoreContext (0)
+  Symbol: RtlUnwindEx (0)
+  Symbol: RtlVirtualUnwind (0)
+  Symbol: SetLastError (0)
+  Symbol: SetThreadStackGuarantee (0)
+  Symbol: SetUnhandledExceptionFilter (0)
+  Symbol: Sleep (0)
+  Symbol: UnmapViewOfFile (0)
+  Symbol: VirtualProtect (0)
+  Symbol: VirtualQuery (0)
+  Symbol: WaitForSingleObject (0)
+  Symbol: WriteConsoleW (0)
+}
+Import {
+  Name: ntdll.dll
+  ImportLookupTableRVA: 0x44B18
+  ImportAddressTableRVA: 0x44F50
+  Symbol: NtWriteFile (0)
+  Symbol: RtlNtStatusToDosError (0)
+}
+Import {
+  Name: user32.dll
+  ImportLookupTableRVA: 0x44B30
+  ImportAddressTableRVA: 0x44F68
+  Symbol: CreateWindowExW (0)
+  Symbol: DefWindowProcW (0)
+  Symbol: DestroyWindow (0)
+  Symbol: DispatchMessageW (0)
+  Symbol: EnumDisplayMonitors (0)
+  Symbol: GetCursorPos (0)
+  Symbol: GetMessageW (0)
+  Symbol: GetMonitorInfoW (0)
+  Symbol: KillTimer (0)
+  Symbol: LockWorkStation (0)
+  Symbol: PostQuitMessage (0)
+  Symbol: RegisterClassW (0)
+  Symbol: SetProcessDpiAwarenessContext (0)
+  Symbol: SetTimer (0)
+}
+Import {
+  Name: advapi32.dll
+  ImportLookupTableRVA: 0x44BA8
+  ImportAddressTableRVA: 0x44FE0
+  Symbol: GetTokenInformation (0)
+  Symbol: OpenProcessToken (0)
+}
+Import {
+  Name: wtsapi32.dll
+  ImportLookupTableRVA: 0x44BC0
+  ImportAddressTableRVA: 0x44FF8
+  Symbol: WTSRegisterSessionNotification (0)
+  Symbol: WTSUnRegisterSessionNotification (0)
+}
+Import {
+  Name: api-ms-win-core-synch-l1-2-0.dll
+  ImportLookupTableRVA: 0x44BD8
+  ImportAddressTableRVA: 0x45010
+  Symbol: WaitOnAddress (0)
+  Symbol: WakeByAddressAll (0)
+  Symbol: WakeByAddressSingle (0)
+}
+Import {
+  Name: api-ms-win-crt-stdio-l1-1-0.dll
+  ImportLookupTableRVA: 0x44BF8
+  ImportAddressTableRVA: 0x45030
+  Symbol: __acrt_iob_func (0)
+  Symbol: __p__commode (0)
+  Symbol: __p__fmode (0)
+  Symbol: __stdio_common_vfprintf (0)
+  Symbol: fflush (0)
+  Symbol: fputc (0)
+  Symbol: setvbuf (0)
+}
+Import {
+  Name: api-ms-win-crt-locale-l1-1-0.dll
+  ImportLookupTableRVA: 0x44C38
+  ImportAddressTableRVA: 0x45070
+  Symbol: _configthreadlocale (0)
+  Symbol: localeconv (0)
+}
+Import {
+  Name: api-ms-win-crt-runtime-l1-1-0.dll
+  ImportLookupTableRVA: 0x44C50
+  ImportAddressTableRVA: 0x45088
+  Symbol: __p___argc (0)
+  Symbol: __p___argv (0)
+  Symbol: _configure_narrow_argv (0)
+  Symbol: _crt_atexit (0)
+  Symbol: _errno (0)
+  Symbol: _exit (0)
+  Symbol: _fpreset (0)
+  Symbol: _initialize_narrow_environment (0)
+  Symbol: _initterm (0)
+  Symbol: _initterm_e (0)
+  Symbol: _seh_filter_exe (0)
+  Symbol: _set_app_type (0)
+  Symbol: _set_invalid_parameter_handler (0)
+  Symbol: abort (0)
+  Symbol: exit (0)
+  Symbol: strerror (0)
+}
+Import {
+  Name: api-ms-win-crt-heap-l1-1-0.dll
+  ImportLookupTableRVA: 0x44CD8
+  ImportAddressTableRVA: 0x45110
+  Symbol: _set_new_mode (0)
+  Symbol: free (0)
+  Symbol: malloc (0)
+}
+Import {
+  Name: api-ms-win-crt-private-l1-1-0.dll
+  ImportLookupTableRVA: 0x44CF8
+  ImportAddressTableRVA: 0x45130
+  Symbol: memcmp (0)
+  Symbol: memcpy (0)
+  Symbol: memmove (0)
+}
+Import {
+  Name: api-ms-win-crt-string-l1-1-0.dll
+  ImportLookupTableRVA: 0x44D18
+  ImportAddressTableRVA: 0x45150
+  Symbol: memset (0)
+  Symbol: strlen (0)
+  Symbol: strnlen (0)
+  Symbol: wcslen (0)
+  Symbol: wcsnlen (0)
+}
+Import {
+  Name: api-ms-win-crt-math-l1-1-0.dll
+  ImportLookupTableRVA: 0x44D48
+  ImportAddressTableRVA: 0x45180
+  Symbol: __setusermatherr (0)
+}
+Import {
+  Name: api-ms-win-crt-environment-l1-1-0.dll
+  ImportLookupTableRVA: 0x44D58
+  ImportAddressTableRVA: 0x45190
+  Symbol: __p__environ (0)
+  Symbol: getenv (0)
+}
+Import {
+  Name: api-ms-win-crt-filesystem-l1-1-0.dll
+  ImportLookupTableRVA: 0x44D70
+  ImportAddressTableRVA: 0x451A8
+  Symbol: _lock_file (0)
+  Symbol: _unlock_file (0)
+}
+Import {
+  Name: api-ms-win-crt-convert-l1-1-0.dll
+  ImportLookupTableRVA: 0x44D88
+  ImportAddressTableRVA: 0x451C0
+  Symbol: mbrtowc (0)
+  Symbol: wcrtomb (0)
+}
+Resources [
+  Total Number of Resources: 1
+  Base Table Address: 0x49600
+
+  Number of String Entries: 0
+  Number of ID Entries: 1
+  Type: MANIFEST (ID 24) [
+    Table Offset: 0x18
+    Number of String Entries: 0
+    Number of ID Entries: 1
+    Name: (ID 1) [
+      Table Offset: 0x30
+      Number of String Entries: 0
+      Number of ID Entries: 1
+      Language: (ID 1033) [
+        Entry Offset: 0x48
+        Time/Date Stamp: 1970-01-01 00:00:00 (0x0)
+        Major Version: 0
+        Minor Version: 0
+        Characteristics: 0
+        Data [
+          DataRVA: 0x4E060
+          DataSize: 370
+          Codepage: 0
+          Reserved: 0
+          Data (
+            0000: 3C3F786D 6C207665 7273696F 6E3D2231  |<?xml version="1|
+            0010: 2E302220 656E636F 64696E67 3D225554  |.0" encoding="UT|
+            0020: 462D3822 20737461 6E64616C 6F6E653D  |F-8" standalone=|
+            0030: 22796573 223F3E0A 3C617373 656D626C  |"yes"?>.<assembl|
+            0040: 7920786D 6C6E733D 2275726E 3A736368  |y xmlns="urn:sch|
+            0050: 656D6173 2D6D6963 726F736F 66742D63  |emas-microsoft-c|
+            0060: 6F6D3A61 736D2E76 3122206D 616E6966  |om:asm.v1" manif|
+            0070: 65737456 65727369 6F6E3D22 312E3022  |estVersion="1.0"|
+            0080: 3E0A2020 3C747275 7374496E 666F2078  |>.  <trustInfo x|
+            0090: 6D6C6E73 3D227572 6E3A7363 68656D61  |mlns="urn:schema|
+            00A0: 732D6D69 63726F73 6F66742D 636F6D3A  |s-microsoft-com:|
+            00B0: 61736D2E 7633223E 0A202020 203C7365  |asm.v3">.    <se|
+            00C0: 63757269 74793E0A 20202020 20203C72  |curity>.      <r|
+            00D0: 65717565 73746564 50726976 696C6567  |equestedPrivileg|
+            00E0: 65733E0A 20202020 20202020 3C726571  |es>.        <req|
+            00F0: 75657374 65644578 65637574 696F6E4C  |uestedExecutionL|
+            0100: 6576656C 206C6576 656C3D22 6173496E  |evel level="asIn|
+            0110: 766F6B65 72222075 69416363 6573733D  |voker" uiAccess=|
+            0120: 2266616C 7365222F 3E0A2020 20202020  |"false"/>.      |
+            0130: 3C2F7265 71756573 74656450 72697669  |</requestedPrivi|
+            0140: 6C656765 733E0A20 2020203C 2F736563  |leges>.    </sec|
+            0150: 75726974 793E0A20 203C2F74 72757374  |urity>.  </trust|
+            0160: 496E666F 3E0A3C2F 61737365 6D626C79  |Info>.</assembly|
+            0170: 3E0A                                 |>.|
+          )
+        ]
+      ]
+    ]
+  ]
+]

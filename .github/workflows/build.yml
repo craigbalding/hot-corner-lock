@@ -1,0 +1,107 @@
+name: Build and verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check and test
+        run: |
+          rustup target add x86_64-pc-windows-gnullvm
+          cargo fmt --check
+          cargo test --locked
+          cargo clippy --locked --target x86_64-pc-windows-gnullvm --all-targets -- -D warnings
+      - name: Build, rebuild and inspect
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools/fetch-linker.sh "$RUNNER_TEMP/toolchain"
+          export PATH="$RUNNER_TEMP/toolchain/llvm-mingw-20261202-ucrt-ubuntu-22.04-x86_64/bin:$PATH"
+          mkdir -p dist "$RUNNER_TEMP/rebuild"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/rebuild"
+          tools/build.sh
+          (cd "$RUNNER_TEMP/rebuild" && tools/build.sh)
+
+          path=target/x86_64-pc-windows-gnullvm/release/hot-corner-lock.exe
+          sha256sum "$path" "$RUNNER_TEMP/rebuild/$path" | tee dist/reproducibility.txt
+          cmp "$path" "$RUNNER_TEMP/rebuild/$path"
+          cp "$path" dist/hot-corner-lock.exe
+          llvm-readobj --file-headers --coff-imports --coff-resources "$path" > dist/windows-pe.txt
+          grep -q IMAGE_FILE_MACHINE_AMD64 dist/windows-pe.txt
+          grep -q IMAGE_SUBSYSTEM_WINDOWS_GUI dist/windows-pe.txt
+          if grep -Ei '^[[:space:]]*Name: (vcruntime|msvcp|libgcc|libwinpthread)' dist/windows-pe.txt; then
+            exit 1
+          fi
+          {
+            cat /etc/os-release
+            rustc -vV
+            cargo -V
+            x86_64-w64-mingw32-clang --version
+            ld.lld --version
+            wc -c < "$path"
+          } > dist/build-environment.txt
+          python3 tools/sbom.py
+          (cd dist && sha256sum hot-corner-lock.exe sbom.cdx.json windows-pe.txt \
+            reproducibility.txt build-environment.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: windows-x64
+          path: dist/
+          if-no-files-found: error
+
+  windows-unit-tests:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: cargo test --locked
+
+  attest:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [build, windows-unit-tests]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: windows-x64
+          path: dist/
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+        with:
+          subject-path: |
+            dist/hot-corner-lock.exe
+            dist/SHA256SUMS
+            dist/sbom.cdx.json
+
+  release:
+    needs: attest
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: windows-x64
+          path: dist/
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          (cd dist && sha256sum --check SHA256SUMS)
+          gh release create --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes -- "$RELEASE_TAG" dist/*
