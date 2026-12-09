@@ -50,5 +50,6 @@ The workflow pins Actions to commit SHAs and gives write permissions only to the
 | Reproducibility | Two preliminary clean LLD link outputs differed only in the PE timestamp. Two clean builds of the final candidate from different absolute source directories with `--no-insert-timestamp` matched byte for byte. SHA-256 `c29176ca33ae4a4151ef8f20065872b0a966482655c56c9fc2fba95d5e398d8f`. |
 | Windows idle CPU | A user measured 0.078 and 0.063 process CPU seconds in two two-minute runs of v0.1.0 on Windows 11. These correspond to approximately 0.065% and 0.053% of one logical processor, respectively. Machine-wide CPU usage depends on the logical processor count. |
 | Windows smoke test | User-reported pass for v0.1.0 on Windows 11. A quick pass through the default corner left Windows unlocked, dwelling locked the session, and the corner rearmed after the pointer moved out following unlock. |
-| Remaining Windows measurements and tests | Memory and battery impact remain unmeasured. The full [manual validation plan](windows-test.md) remains pending. |
+| Windows idle memory | A user-reported PowerShell snapshot of v0.1.0 on Windows 11 showed 9.44 MiB working set (resident memory, including shared pages) and 1.31 MiB private committed memory. |
+| Remaining Windows measurements and tests | Battery impact remains unmeasured. The full [manual validation plan](windows-test.md) remains pending. |
 | GitHub integration | Workflow configured. Attestation, publication and reproduction on a GitHub-hosted runner are pending a repository and release tag. |
