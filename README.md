@@ -1,6 +1,8 @@
 # Hot Corner Lock
 
-A small Windows 11 x64 utility that locks your session when the pointer dwells in a configured display corner. Run `hot-corner-lock.exe` as a standard user. The default is the primary monitor’s top-right 3×3 physical pixels with a 500 ms dwell. Move outside the corner after launch or unlock, then enter and pause. The process runs in the background without a window or console.
+A small Windows 11 x64 utility that locks your session when the pointer dwells in a configured display corner. It’s for Mac users whose Hot Corners muscle memory follows them to Windows.
+
+Run `hot-corner-lock.exe` as a standard user. The default is the primary monitor’s top-right 3×3 physical pixels with a 500 ms dwell. Move outside the corner after launch or unlock, then enter and pause. The process runs in the background without a window or console.
 
 ## Configure
 
