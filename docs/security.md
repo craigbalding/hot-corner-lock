@@ -48,6 +48,7 @@ The workflow pins Actions to commit SHAs and gives write permissions only to the
 | Automated tests | 3 passed on Linux. MSVC and GNU LLVM Windows-target code and test targets passed Clippy with warnings denied. The workflow passed actionlint and the SBOM passed CycloneDX 1.6 schema validation. |
 | Windows executable size | 302,080 bytes, measured on the cross-built release candidate. |
 | Reproducibility | Two preliminary clean LLD link outputs differed only in the PE timestamp. Two clean builds of the final candidate from different absolute source directories with `--no-insert-timestamp` matched byte for byte. SHA-256 `c29176ca33ae4a4151ef8f20065872b0a966482655c56c9fc2fba95d5e398d8f`. |
-| Windows idle CPU and memory | Unmeasured. No interactive Windows 11 runtime was available. |
-| Windows integration | Unexecuted. The [manual plan](windows-test.md) covers real locking, monitor crossing, mixed DPI, WTS and power handling, startup, process uniqueness and runtime tracing. |
+| Windows idle CPU | A user measured 0.078 process CPU seconds over two minutes with v0.1.0 on Windows 11. That averages approximately 0.065% of one logical processor. Machine-wide CPU usage depends on the logical processor count. |
+| Windows smoke test | User-reported pass for v0.1.0 on Windows 11. A quick pass through the default corner left Windows unlocked, dwelling locked the session, and the corner rearmed after the pointer moved out following unlock. |
+| Remaining Windows measurements and tests | Memory and battery impact remain unmeasured. The full [manual validation plan](windows-test.md) remains pending. |
 | GitHub integration | Workflow configured. Attestation, publication and reproduction on a GitHub-hosted runner are pending a repository and release tag. |
